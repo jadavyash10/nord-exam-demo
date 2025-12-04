@@ -1,7 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
-import authRoutes from "./routes/auth.js";
+import router from "./routes/index.js";
 
 dotenv.config();
 
@@ -11,12 +11,7 @@ const app = express();
 app.use(express.json());
 
 // Routes
-app.use("/api/auth", authRoutes);
-
-// Health check
-app.get("/", (req, res) => {
-  res.json({ message: "API is running" });
-});
+app.use(router);
 
 // Connect to DB
 connectDB();

@@ -1,51 +1,15 @@
-import express from "express";
-import Joi from "joi";
 import jwt from "jsonwebtoken";
-import User from "../models/User.js";
+import { User } from "../schemas/index.js";
 import { sendResponse } from "../utils/response.js";
-import { ROLES } from "../utils/constant.js";
 import { sendEmail } from "../services/email.service.js";
+import {
+  registerSchema,
+  loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from "../validations/index.js";
 
-const router = express.Router();
-
-// Validation schemas
-const registerSchema = Joi.object({
-  name: Joi.string().min(3).max(50).required(),
-  email: Joi.string().email().required(),
-  password: Joi.string()
-    .pattern(new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}$"))
-    .required()
-    .messages({
-      "string.pattern.base":
-        "Password must be 8 characters long and include 1 uppercase, 1 lowercase, and 1 special character",
-    }),
-  role: Joi.string()
-    .valid(...ROLES)
-    .required(),
-});
-
-const loginSchema = Joi.object({
-  email: Joi.string().email().required(),
-  password: Joi.string().required(),
-});
-
-const forgotPasswordSchema = Joi.object({
-  email: Joi.string().email().required(),
-});
-
-const resetPasswordSchema = Joi.object({
-  token: Joi.string().required(),
-  newPassword: Joi.string()
-    .pattern(new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}$"))
-    .required()
-    .messages({
-      "string.pattern.base":
-        "Password must be 8 characters long and include 1 uppercase, 1 lowercase, and 1 special character",
-    }),
-});
-
-// Sign Up
-router.post("/signUp", async (req, res) => {
+export const signUp = async (req, res) => {
   try {
     const { error } = registerSchema.validate(req.body);
     if (error)
@@ -93,10 +57,9 @@ router.post("/signUp", async (req, res) => {
       errors: ["Server error"],
     });
   }
-});
+};
 
-// Login
-router.post("/login", async (req, res) => {
+export const login = async (req, res) => {
   try {
     const { error } = loginSchema.validate(req.body);
     if (error)
@@ -152,10 +115,9 @@ router.post("/login", async (req, res) => {
       errors: ["Server error"],
     });
   }
-});
+};
 
-// Forgot password
-router.post("/forgot-password", async (req, res) => {
+export const forgotPassword = async (req, res) => {
   try {
     const { error } = forgotPasswordSchema.validate(req.body);
     if (error)
@@ -211,10 +173,9 @@ router.post("/forgot-password", async (req, res) => {
       errors: ["Server error"],
     });
   }
-});
+};
 
-// Reset password
-router.post("/reset-password", async (req, res) => {
+export const resetPassword = async (req, res) => {
   try {
     const { error } = resetPasswordSchema.validate(req.body);
     if (error)
@@ -264,6 +225,4 @@ router.post("/reset-password", async (req, res) => {
       errors: ["Server error"],
     });
   }
-});
-
-export default router;
+};
