@@ -1,0 +1,37 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Log files
+logs
+*.log
+npm-debug.log*
+
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage directory
+coverage/
+
+# Production builds
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+
+# PM2 logs
+.pids
+*.pid
+*.seed
+
+# Local MongoDB data (only if using local data folder)
+data/
+
+# Lock files (optional)
+package-lock.json
