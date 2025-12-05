@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
 import router from "./routes/index.js";
+import { startResultEmailCron } from "./services/resultEmailCron.service.js";
 
 dotenv.config();
 
@@ -15,6 +16,9 @@ app.use(router);
 
 // Connect to DB
 connectDB();
+
+// Start cron job for result emails
+startResultEmailCron();
 
 // Start server
 const PORT = process.env.PORT || 5000;
